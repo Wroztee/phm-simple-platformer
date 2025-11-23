@@ -1,13 +1,13 @@
 [gd_scene load_steps=4 format=3 uid="uid://urydr0rqxuxr"]
 
-[ext_resource type="Script" path="res://scripts/Controller.gd" id="1"]
+[ext_resource type="Script" uid="uid://bwbp0056sa0v0" path="res://scripts/Controller.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://4gma43mbbufu" path="res://sprites/characters/player_stand.png" id="2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhb0y"]
-size = Vector2(15.8099, 23.8324)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v6fml"]
+radius = 8.592322
+height = 24.749096
 
 [node name="Player" type="CharacterBody2D"]
-position = Vector2(517, 325)
 collision_mask = 2
 script = ExtResource("1")
 
@@ -19,4 +19,4 @@ texture = ExtResource("2")
 position = Vector2(0.499939, 5.99997)
 rotation = -3.14159
 scale = Vector2(1.45478, -2.1819)
-shape = SubResource("RectangleShape2D_xhb0y")
+shape = SubResource("CapsuleShape2D_v6fml")
