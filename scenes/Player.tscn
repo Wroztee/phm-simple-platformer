@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://4gma43mbbufu" path="res://sprites/characters/player_stand.png" id="2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v6fml"]
-radius = 8.592322
-height = 24.749096
+radius = 13.499942
+height = 53.99994
 
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 2
@@ -18,5 +18,4 @@ texture = ExtResource("2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.499939, 5.99997)
 rotation = -3.14159
-scale = Vector2(1.45478, -2.1819)
 shape = SubResource("CapsuleShape2D_v6fml")
