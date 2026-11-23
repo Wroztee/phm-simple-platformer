@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://o6guho11r4et"]
+[gd_scene format=3 uid="uid://o6guho11r4et"]
 
 [ext_resource type="Script" uid="uid://bvcefcy6miqot" path="res://scripts/Crate.gd" id="1_rlkib"]
 [ext_resource type="Texture2D" uid="uid://b0vhuf0ephu81" path="res://sprites/crate.png" id="2"]
@@ -9,16 +9,16 @@ rough = true
 [sub_resource type="RectangleShape2D" id="15"]
 size = Vector2(30, 30)
 
-[node name="Crate" type="RigidBody2D"]
+[node name="Crate" type="RigidBody2D" unique_id=892085355]
 collision_layer = 4
 collision_mask = 3
 mass = 2.0
 physics_material_override = SubResource("16")
 script = ExtResource("1_rlkib")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=191795016]
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=120065657]
 shape = SubResource("15")

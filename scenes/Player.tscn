@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://urydr0rqxuxr"]
+[gd_scene format=3 uid="uid://urydr0rqxuxr"]
 
 [ext_resource type="Script" uid="uid://bwbp0056sa0v0" path="res://scripts/Controller.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://4gma43mbbufu" path="res://sprites/characters/player_stand.png" id="2"]
@@ -7,15 +7,15 @@
 radius = 13.499942
 height = 53.99994
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=42737568]
 collision_mask = 2
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=231857846]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022387059]
 position = Vector2(0.499939, 5.99997)
 rotation = -3.14159
 shape = SubResource("CapsuleShape2D_v6fml")
