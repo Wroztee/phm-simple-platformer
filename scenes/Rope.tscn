@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bs318biya2m34"]
+
+[ext_resource type="Script" uid="uid://c1cuna8add4qo" path="res://scripts/Rope.gd" id="1_v6y3j"]
+[ext_resource type="PackedScene" uid="uid://dxrh28f1yyoad" path="res://scenes/RopeEndPiece.tscn" id="2_1hnlw"]
+[ext_resource type="PackedScene" uid="uid://c1tr5ovvuhtjb" path="res://scenes/RopePiece.tscn" id="2_7vgbq"]
+[ext_resource type="PackedScene" uid="uid://burh4qydp6ltl" path="res://scenes/RopeStatic.tscn" id="3_jdtfi"]
+
+[node name="Rope" type="Node2D" unique_id=1027377365]
+script = ExtResource("1_v6y3j")
+piece_scene = ExtResource("2_7vgbq")
+rope_static_scene = ExtResource("3_jdtfi")
+
+[node name="RopeEndPiece" parent="." unique_id=337643343 instance=ExtResource("2_1hnlw")]
+visible = false

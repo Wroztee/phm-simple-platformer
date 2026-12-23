@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c1tr5ovvuhtjb"]
+
+[ext_resource type="Texture2D" uid="uid://dberi77buuq7o" path="res://sprites/rope_piece.png" id="1_k8wgj"]
+[ext_resource type="Script" uid="uid://c8jmudspskvgy" path="res://scripts/RopePiece.gd" id="1_lqpl8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3yevg"]
+size = Vector2(64, 256)
+
+[node name="RopePiece" type="RigidBody2D" unique_id=703790719]
+collision_layer = 8
+collision_mask = 2
+mass = 0.3
+linear_damp = 2.0
+angular_damp = 20.0
+script = ExtResource("1_lqpl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1842409966]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_k8wgj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2019293967]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("RectangleShape2D_3yevg")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=518401361]
+position = Vector2(0, -12.8)
+node_a = NodePath("..")
+
+[node name="EndPoint" type="Node2D" parent="." unique_id=2118646804]
+position = Vector2(0, 12.8)

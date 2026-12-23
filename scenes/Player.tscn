@@ -1,21 +1,130 @@
 [gd_scene format=3 uid="uid://urydr0rqxuxr"]
 
 [ext_resource type="Script" uid="uid://bwbp0056sa0v0" path="res://scripts/Controller.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://4gma43mbbufu" path="res://sprites/characters/player_stand.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dn28b4x6n7qc" path="res://sprites/characters/player.png" id="3_3li8b"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v6fml"]
 radius = 13.499942
 height = 53.99994
 
+[sub_resource type="Animation" id="Animation_3li8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_mdl7e"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_qu4a1"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_3li8b")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_70d11"]
+_data = {
+&"RESET": SubResource("Animation_3li8b"),
+&"idle": SubResource("Animation_mdl7e"),
+&"walk": SubResource("Animation_qu4a1")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=42737568]
 collision_mask = 2
 script = ExtResource("1")
+acceleration = 1200.0
+damping = 2000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=231857846]
+z_index = 1
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("2")
+texture = ExtResource("3_3li8b")
+hframes = 2
+vframes = 4
+frame = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022387059]
 position = Vector2(0.499939, 5.99997)
 rotation = -3.14159
 shape = SubResource("CapsuleShape2D_v6fml")
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=2076942036]
+one_shot = true
+
+[node name="CoyoteBufferTimer" type="Timer" parent="." unique_id=1406701271]
+one_shot = true
+
+[node name="RopeRaycast" type="RayCast2D" parent="." unique_id=1969273311]
+target_position = Vector2(500, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="FloorRaycast1" type="RayCast2D" parent="." unique_id=1016485525]
+position = Vector2(0, 25)
+target_position = Vector2(0, 9)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="FloorRaycast2" type="RayCast2D" parent="." unique_id=1979107569]
+position = Vector2(0, 25)
+target_position = Vector2(13.4, 9)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="FloorRaycast3" type="RayCast2D" parent="." unique_id=1225155226]
+position = Vector2(0, 25)
+target_position = Vector2(-13.4, 9)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1245991361]
+libraries/ = SubResource("AnimationLibrary_70d11")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1615532851]
+node_a = NodePath("..")

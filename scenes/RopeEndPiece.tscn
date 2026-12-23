@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxrh28f1yyoad"]
+
+[ext_resource type="Script" uid="uid://wqahcl81ipkl" path="res://scripts/RopeEndPiece.gd" id="1_fggfu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n4y2n"]
+
+[node name="RopeEndPiece" type="StaticBody2D" unique_id=337643343]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_fggfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2019293967]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_n4y2n")
+
+[node name="EndPoint" type="Node2D" parent="." unique_id=451778787]
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=996872845]
+node_a = NodePath("..")

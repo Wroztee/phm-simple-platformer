@@ -2,16 +2,33 @@
 
 [ext_resource type="PackedScene" uid="uid://fhk26kw5alwx" path="res://scenes/Environment.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://urydr0rqxuxr" path="res://scenes/Player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bs318biya2m34" path="res://scenes/Rope.tscn" id="2_plqpu"]
 [ext_resource type="PackedScene" uid="uid://o6guho11r4et" path="res://scenes/Crate.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://di4foqirr18jf" path="res://scenes/PlayerSwinging.tscn" id="5_i2t4f"]
+[ext_resource type="Script" uid="uid://dc2nptv6udgus" path="res://scripts/Camera.gd" id="6_d35k2"]
 
 [node name="Scene" type="Node2D" unique_id=474433647]
 
 [node name="Environment" parent="." unique_id=1950154824 instance=ExtResource("1")]
 
 [node name="Player" parent="." unique_id=921022092 instance=ExtResource("2")]
-position = Vector2(572, 271)
+position = Vector2(572, 286)
 
 [node name="Crate" parent="." unique_id=1863678227 instance=ExtResource("3")]
 position = Vector2(880, 429)
 
+[node name="Rope" parent="." unique_id=1027377365 instance=ExtResource("2_plqpu")]
+position = Vector2(-27, -28)
+
+[node name="PlayerSwinging" parent="." unique_id=1301710985 instance=ExtResource("5_i2t4f")]
+visible = false
+position = Vector2(-55, -52)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1929596742]
+offset = Vector2(576, 324)
+script = ExtResource("6_d35k2")
+deadzone_size = 100.0
+follow_speed = 1.0
+
 [editable path="Player"]
+[editable path="Rope"]
