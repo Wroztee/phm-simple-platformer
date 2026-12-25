@@ -3,7 +3,7 @@ extends Camera2D
 @export_range(0, 750, 50) var deadzone_size: float = 300
 @export var follow_speed: float = 50
 @export var max_value: float = 324
-@export var min_value: float = 80
+@export var min_value: float = -150
 
 @onready var player: Controller = $"../Player"
 

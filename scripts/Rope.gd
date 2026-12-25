@@ -11,6 +11,7 @@ const PIECE_LENGHT: float = 25.6
 var end_position: Vector2 = Vector2.ZERO
 var piece_objs: Array[RopePiece] = []
 @onready var end_piece_objs: Array = [$RopeEndPiece, $"../Player"]
+var static_rope: Rope = null
 
 
 func add_piece(angle: float = NAN, keep_end: bool = false) -> void:
@@ -104,8 +105,12 @@ func get_total_length() -> float:
 	return piece_objs.size() * PIECE_LENGHT
 	
 func convert_to_static(anchor_position: Vector2) -> void:
+	if static_rope != null:
+		static_rope.queue_free()
+		
 	var rope_static: Rope = rope_static_scene.instantiate()
 	get_parent().add_child(rope_static)
 	
 	rope_static.create_static_rope(end_position, anchor_position)
 	remove_rope()
+	static_rope = rope_static

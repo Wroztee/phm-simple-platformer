@@ -6,13 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://o6guho11r4et" path="res://scenes/Crate.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://di4foqirr18jf" path="res://scenes/PlayerSwinging.tscn" id="5_i2t4f"]
 [ext_resource type="Script" uid="uid://dc2nptv6udgus" path="res://scripts/Camera.gd" id="6_d35k2"]
+[ext_resource type="Script" uid="uid://dtlbl22jqq2ih" path="res://scripts/CrateGoal.gd" id="7_2sv30"]
+[ext_resource type="Texture2D" uid="uid://b0vhuf0ephu81" path="res://sprites/crate.png" id="7_5kwoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rx2t5"]
+size = Vector2(29, 29)
 
 [node name="Scene" type="Node2D" unique_id=474433647]
 
 [node name="Environment" parent="." unique_id=1950154824 instance=ExtResource("1")]
 
 [node name="Player" parent="." unique_id=921022092 instance=ExtResource("2")]
-position = Vector2(572, 286)
+position = Vector2(572, 516)
 
 [node name="Crate" parent="." unique_id=1863678227 instance=ExtResource("3")]
 position = Vector2(880, 429)
@@ -29,6 +34,22 @@ offset = Vector2(576, 324)
 script = ExtResource("6_d35k2")
 deadzone_size = 100.0
 follow_speed = 1.0
+
+[node name="CrateGoal" type="Area2D" parent="." unique_id=1342287985]
+position = Vector2(294.00003, -53.000004)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("7_2sv30")
+
+[node name="Sprite2D" type="Sprite2D" parent="CrateGoal" unique_id=1226049991]
+modulate = Color(0.23529412, 0.78431374, 0.23529412, 0.39215687)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_5kwoq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrateGoal" unique_id=192511260]
+shape = SubResource("RectangleShape2D_rx2t5")
+
+[connection signal="body_entered" from="CrateGoal" to="CrateGoal" method="_on_body_entered"]
 
 [editable path="Player"]
 [editable path="Rope"]
